@@ -2,12 +2,13 @@
 
 %global forgeurl https://github.com/ai-haskell-compiler/aihc
 %global version0 0.2.0
-# %%global commit ddbee0c4077391713e38750ad12999c1f65a41a6
+%global commit 8bd92d14c9ccf1afc16857df23ec1f3d70bdb990
 %forgemeta
 
 Name:           aihc
-Version:        %{forgeversion -p}
-Release:        1%{?dist}
+# use -p for pre
+Version:        %{forgeversion}
+Release:        0.1%{?dist}
 Summary:        AI Haskell Compiler
 
 License:        Unlicense
