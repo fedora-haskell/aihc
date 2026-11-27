@@ -1,14 +1,16 @@
 %define debug_package %{nil}
 
 %global forgeurl https://github.com/ai-haskell-compiler/aihc
-%global version0 0.2.0
-%global commit 8bd92d14c9ccf1afc16857df23ec1f3d70bdb990
+%global version0 0.3.0
+# %%global commit 8bd92d14c9ccf1afc16857df23ec1f3d70bdb990
 %forgemeta
+
+%global ghc_major 9.12
 
 Name:           aihc
 # use -p for pre
 Version:        %{forgeversion}
-Release:        0.1%{?dist}
+Release:        1%{?dist}
 Summary:        AI Haskell Compiler
 
 License:        Unlicense
@@ -19,7 +21,7 @@ Source1:        aihc.sh
 BuildRequires:  cabal-install
 # for check
 BuildRequires:  clang
-BuildRequires:  ghc9.12
+BuildRequires:  ghc%{?ghc_major}
 BuildRequires:  zlib-devel
 Requires:       clang
 
@@ -41,7 +43,7 @@ cabal build -w %{_bindir}/ghc-9.12 exe:aihc
 
 %install
 mkdir -p %{buildroot}%{_libexecdir}
-strip -s -o %{buildroot}%{_libexecdir}/aihc dist-newstyle/build/%{_arch}-linux/ghc-9.12.4/aihc-%{version0}/x/aihc/build/aihc/aihc
+strip -s -o %{buildroot}%{_libexecdir}/aihc dist-newstyle/build/%{_arch}-linux/ghc-$(ghc%{?ghc_major:-%ghc_major} --numeric-version)/aihc-%{version0}/x/aihc/build/aihc/aihc
 
 %global aihc_datadir %{_datadir}/aihc
 mkdir -p %{buildroot}%{aihc_datadir}/
@@ -67,6 +69,11 @@ install -p %{SOURCE1} %{buildroot}%{_bindir}/aihc
 
 
 %changelog
+* Fri Nov 27 2026 Jens Petersen <petersen@redhat.com> - 0.3.0-1
+- update to 0.3.0
+- https://github.com/ai-haskell-compiler/aihc/compare/v0.2.1...v0.3.0
+- https://github.com/ai-haskell-compiler/aihc/compare/v0.2.0...v0.2.1
+
 * Tue Nov 17 2026 Jens Petersen <petersen@redhat.com> - 0.2.0-1
 - update to 0.2.0
 
