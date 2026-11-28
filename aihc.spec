@@ -1,5 +1,7 @@
 %define debug_package %{nil}
 
+%bcond prod 0
+
 %global forgeurl https://github.com/ai-haskell-compiler/aihc
 %global version0 0.3.0
 # %%global commit 8bd92d14c9ccf1afc16857df23ec1f3d70bdb990
@@ -38,12 +40,12 @@ to LLVM IR, and to WebAssembly.
 
 %build
 cabal update
-cabal build -w %{_bindir}/ghc-9.12 exe:aihc
+cabal build %{?with_prod:-O2} -w %{_bindir}/ghc-9.12 exe:aihc
 
 
 %install
 mkdir -p %{buildroot}%{_libexecdir}
-strip -s -o %{buildroot}%{_libexecdir}/aihc dist-newstyle/build/%{_arch}-linux/ghc-$(ghc%{?ghc_major:-%ghc_major} --numeric-version)/aihc-%{version0}/x/aihc/build/aihc/aihc
+strip -s -o %{buildroot}%{_libexecdir}/aihc dist-newstyle/build/%{_arch}-linux/ghc-$(ghc%{?ghc_major:-%ghc_major} --numeric-version)/aihc-%{version0}/x/aihc/%{?with_prod:opt}/build/aihc/aihc
 
 %global aihc_datadir %{_datadir}/aihc
 mkdir -p %{buildroot}%{aihc_datadir}/
