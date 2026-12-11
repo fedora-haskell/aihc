@@ -3,7 +3,7 @@
 %bcond prod 0
 
 %global forgeurl https://github.com/ai-haskell-compiler/aihc
-%global version0 0.3.5
+%global version0 0.3.6
 # %%global commit 8bd92d14c9ccf1afc16857df23ec1f3d70bdb990
 %forgemeta
 
@@ -71,8 +71,11 @@ install -p %{SOURCE1} %{buildroot}%{_bindir}/aihc
 
 
 %changelog
+* Fri Dec 11 2026 Jens Petersen <petersen@redhat.com> - 0.3.6-1
+- https://github.com/ai-haskell-compiler/aihc/compare/v0.3.5...v0.3.6
+
 * Wed Dec 09 2026 Jens Petersen <petersen@redhat.com> - 0.3.5-1
-- https://github.com/ai-haskell-compiler/aihc/compare/v0.3.5...v0.3.5
+- https://github.com/ai-haskell-compiler/aihc/compare/v0.3.4...v0.3.5
 - https://github.com/ai-haskell-compiler/aihc/compare/v0.3.3...v0.3.4
 
 * Fri Dec 04 2026 Jens Petersen <petersen@redhat.com> - 0.3.3-1
