@@ -3,7 +3,7 @@
 %bcond prod 0
 
 %global forgeurl https://github.com/ai-haskell-compiler/aihc
-%global version0 0.3.6
+%global version0 0.3.7
 # %%global commit 8bd92d14c9ccf1afc16857df23ec1f3d70bdb990
 %forgemeta
 
@@ -40,7 +40,7 @@ to LLVM IR, and to WebAssembly.
 
 %build
 cabal update
-cabal build %{?with_prod:-O2} -w %{_bindir}/ghc-9.12 exe:aihc
+cabal build %{?with_prod:-O2} -w %{_bindir}/ghc-%{ghc_major} exe:aihc
 
 
 %install
@@ -71,6 +71,9 @@ install -p %{SOURCE1} %{buildroot}%{_bindir}/aihc
 
 
 %changelog
+* Sun Dec 13 2026 Jens Petersen <petersen@redhat.com> - 0.3.7-1
+- https://github.com/ai-haskell-compiler/aihc/compare/v0.3.6...v0.3.7
+
 * Fri Dec 11 2026 Jens Petersen <petersen@redhat.com> - 0.3.6-1
 - https://github.com/ai-haskell-compiler/aihc/compare/v0.3.5...v0.3.6
 
