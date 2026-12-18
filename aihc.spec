@@ -15,7 +15,7 @@
 %global debug_package %{nil}
 
 Name:           aihc
-Version:        1.0.1
+Version:        1.0.2
 Release:        1%{?dist}
 Summary:        The AIHC compiler and its command-line tool
 
@@ -181,6 +181,10 @@ EOF
 
 
 %changelog
+* Fri Dec 18 2026 Jens Petersen <petersen@redhat.com> - 1.0.2-1
+- https://hackage.haskell.org/package/aihc-1.0.2/changelog
+- https://github.com/ai-haskell-compiler/aihc/compare/v1.0.1...v1.0.2
+
 * Thu Dec 17 2026 Jens Petersen <petersen@redhat.com> - 1.0.1-1
 - https://hackage.haskell.org/package/aihc-1.0.1/changelog
 - https://github.com/ai-haskell-compiler/aihc/compare/v1.0.0...v1.0.1
