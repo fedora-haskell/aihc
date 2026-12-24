@@ -2,6 +2,14 @@
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Haskell/
 
 %bcond prod 0
+%bcond ghc 1
+
+#global forgeurl https://github.com/ai-haskell-compiler/aihc
+%if %{defined forgeurl}
+%global version0 1.1.0
+%global commit 2811f9224877b40c3ba253148b36cba11d55398e
+%forgemeta
+%endif
 
 %global ghc_major 9.12
 %global ghc_name ghc%{ghc_major}
@@ -15,16 +23,25 @@
 %global debug_package %{nil}
 
 Name:           aihc
-Version:        1.0.2
+%if %{defined forgeurl}
+Version:        %{forgeversion}
+%else
+Version:        1.1.0
+%endif
 Release:        1%{?dist}
 Summary:        The AIHC compiler and its command-line tool
 
 License:        Unlicense
 URL:            https://aihc.app/
 # Begin cabal-rpm sources:
+%if %{defined forgeurl}
+Source0:        %{forgesource}
+%else
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
+%endif
 # End cabal-rpm sources
 
+%if %{with ghc}
 # Begin cabal-rpm deps:
 BuildRequires:  ghc-rpm-macros
 BuildRequires:  ghc-Cabal-devel
@@ -66,52 +83,12 @@ BuildRequires:  %{ghc_name}-unix-devel
 #BuildRequires:  %%{ghc_name}-zstd-devel
 BuildRequires:  help2man
 BuildRequires:  cabal-install
-# for missing dep 'cborg':
-BuildRequires:  %{ghc_name}-ghc-bignum-devel
-# for missing dep 'crypton-x509-store':
-BuildRequires:  %{ghc_name}-mtl-devel
-# for missing dep 'crypton-x509-system':
-BuildRequires:  %{ghc_name}-mtl-devel
-# for missing dep 'crypton-x509-validation':
-BuildRequires:  %{ghc_name}-mtl-devel
-# for missing dep 'directory-ospath-streaming':
-BuildRequires:  %{ghc_name}-os-string-devel
-# for missing dep 'half':
-BuildRequires:  %{ghc_name}-template-haskell-devel
-# for missing dep 'hashable':
-BuildRequires:  %{ghc_name}-os-string-devel
-# for missing dep 'http-client':
-BuildRequires:  %{ghc_name}-exceptions-devel
-# for missing dep 'http-client-tls':
-BuildRequires:  %{ghc_name}-exceptions-devel
-# for missing dep 'megaparsec':
-BuildRequires:  %{ghc_name}-mtl-devel
-# for missing dep 'network-uri':
-BuildRequires:  %{ghc_name}-parsec-devel
-BuildRequires:  %{ghc_name}-template-haskell-devel
-# for missing dep 'primitive':
-BuildRequires:  %{ghc_name}-template-haskell-devel
-# for missing dep 'random':
-BuildRequires:  %{ghc_name}-mtl-devel
-# for missing dep 'scientific':
-BuildRequires:  %{ghc_name}-template-haskell-devel
-# for missing dep 'tagged':
-BuildRequires:  %{ghc_name}-template-haskell-devel
-# for missing dep 'tar':
-BuildRequires:  %{ghc_name}-file-io-devel
-BuildRequires:  %{ghc_name}-os-string-devel
-# for missing dep 'text-short':
-BuildRequires:  %{ghc_name}-template-haskell-devel
-# for missing dep 'th-compat':
-BuildRequires:  %{ghc_name}-template-haskell-devel
-# for missing dep 'tls':
-BuildRequires:  %{ghc_name}-mtl-devel
-# for missing dep 'unordered-containers':
-BuildRequires:  %{ghc_name}-template-haskell-devel
 # End cabal-rpm deps
 # for check
 BuildRequires:  clang
-BuildRequires:  ghc%{?ghc_major}
+%else
+BuildRequires:  aihc
+%endif
 BuildRequires:  zlib-devel
 Requires:       clang
 
@@ -123,23 +100,30 @@ to LLVM IR, and to WebAssembly.
 
 %prep
 # Begin cabal-rpm setup:
+%if %{defined forgeurl}
+%forgesetup
+%else
 %setup -q
+%endif
 # End cabal-rpm setup
 
 
 %build
+%if %{with ghc}
 # Begin cabal-rpm build:
 %global cabal_install %{_bindir}/cabal
 %cabal_install update -w ghc-%{ghc_major}
 # End cabal-rpm build
-
+%endif
 
 %install
 # Begin cabal-rpm install
 mkdir -p %{buildroot}%{_bindir}
-%if %{defined fedora} || 0%{?rhel} >= 9
+%if %{with ghc}
 %ghc_set_gcc_flags
-%cabal_install install -w ghc-%{ghc_major} %{?with_prod:-O2} --install-method=copy --enable-executable-stripping --installdir=%{buildroot}%{_bindir}
+time %cabal_install install -w ghc-%{ghc_major} %{?with_prod:-O2} --install-method=copy --enable-executable-stripping --installdir=%{buildroot}%{_bindir} %{?forgeurl:exe:aihc}
+%else
+time aihc build -O1 . --output %{buildroot}%{_bindir}
 %endif
 
 set -o noclobber
@@ -164,7 +148,7 @@ module Main where
 main :: IO ()
 main = putStrLn "Hello, world!"
 EOF
-%{buildroot}%{_bindir}/aihc build %{?target} hello.hs -o hello
+time %{buildroot}%{_bindir}/aihc build %{?target} hello.hs -o hello
 ./hello
 
 
@@ -181,6 +165,10 @@ EOF
 
 
 %changelog
+* Thu Dec 24 2026 Jens Petersen <petersen@redhat.com> - 1.1.0-1
+- https://hackage.haskell.org/package/aihc-1.1.0/changelog
+- https://github.com/ai-haskell-compiler/aihc/compare/v1.0.2...v1.1.0
+
 * Fri Dec 18 2026 Jens Petersen <petersen@redhat.com> - 1.0.2-1
 - https://hackage.haskell.org/package/aihc-1.0.2/changelog
 - https://github.com/ai-haskell-compiler/aihc/compare/v1.0.1...v1.0.2
