@@ -6,7 +6,7 @@
 %bcond github 0
 
 %global forgeurl https://github.com/ai-haskell-compiler/aihc
-%global version0 1.2.0
+%global version0 1.3.0
 %if %{with github}
 #global commit 2811f9224877b40c3ba253148b36cba11d55398e
 %forgemeta
@@ -58,6 +58,7 @@ BuildRequires:  %{ghc_name}-binary-devel
 BuildRequires:  %{ghc_name}-bytestring-devel
 BuildRequires:  %{ghc_name}-containers-devel
 #BuildRequires:  %%{ghc_name}-cryptohash-sha256-devel
+#BuildRequires:  %%{ghc_name}-crypton-connection-devel
 #BuildRequires:  %%{ghc_name}-crypton-x509-system-devel
 BuildRequires:  %{ghc_name}-deepseq-devel
 BuildRequires:  %{ghc_name}-directory-devel
@@ -77,6 +78,7 @@ BuildRequires:  %{ghc_name}-stm-devel
 #BuildRequires:  %%{ghc_name}-terminal-size-devel
 BuildRequires:  %{ghc_name}-text-devel
 BuildRequires:  %{ghc_name}-time-devel
+#BuildRequires:  %%{ghc_name}-tls-devel
 BuildRequires:  %{ghc_name}-transformers-devel
 BuildRequires:  %{ghc_name}-unix-devel
 #BuildRequires:  %%{ghc_name}-vector-devel
@@ -166,6 +168,10 @@ time %{buildroot}%{_bindir}/aihc build %{?target} hello.hs -o hello
 
 
 %changelog
+* Sat Dec 26 2026 Jens Petersen <petersen@redhat.com> - 1.3.0-1
+- https://hackage.haskell.org/package/aihc-1.3.0/changelog
+- https://github.com/ai-haskell-compiler/aihc/compare/v1.2.0...v1.3.0
+
 * Sat Dec 26 2026 Jens Petersen <petersen@redhat.com> - 1.2.0-1
 - https://hackage.haskell.org/package/aihc-1.2.0/changelog
 - https://github.com/ai-haskell-compiler/aihc/compare/v1.1.0...v1.2.0
