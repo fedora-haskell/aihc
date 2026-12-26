@@ -3,11 +3,12 @@
 
 %bcond prod 0
 %bcond ghc 1
+%bcond github 0
 
-#global forgeurl https://github.com/ai-haskell-compiler/aihc
-%if %{defined forgeurl}
-%global version0 1.1.0
-%global commit 2811f9224877b40c3ba253148b36cba11d55398e
+%global forgeurl https://github.com/ai-haskell-compiler/aihc
+%global version0 1.2.0
+%if %{with github}
+#global commit 2811f9224877b40c3ba253148b36cba11d55398e
 %forgemeta
 %endif
 
@@ -23,10 +24,10 @@
 %global debug_package %{nil}
 
 Name:           aihc
-%if %{defined forgeurl}
+%if %{with github}
 Version:        %{forgeversion}
 %else
-Version:        1.1.0
+Version:        %{version0}
 %endif
 Release:        1%{?dist}
 Summary:        The AIHC compiler and its command-line tool
@@ -34,7 +35,7 @@ Summary:        The AIHC compiler and its command-line tool
 License:        Unlicense
 URL:            https://aihc.app/
 # Begin cabal-rpm sources:
-%if %{defined forgeurl}
+%if %{with github}
 Source0:        %{forgesource}
 %else
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
@@ -100,7 +101,7 @@ to LLVM IR, and to WebAssembly.
 
 %prep
 # Begin cabal-rpm setup:
-%if %{defined forgeurl}
+%if %{with github}
 %forgesetup
 %else
 %setup -q
@@ -165,6 +166,10 @@ time %{buildroot}%{_bindir}/aihc build %{?target} hello.hs -o hello
 
 
 %changelog
+* Sat Dec 26 2026 Jens Petersen <petersen@redhat.com> - 1.2.0-1
+- https://hackage.haskell.org/package/aihc-1.2.0/changelog
+- https://github.com/ai-haskell-compiler/aihc/compare/v1.1.0...v1.2.0
+
 * Thu Dec 24 2026 Jens Petersen <petersen@redhat.com> - 1.1.0-1
 - https://hackage.haskell.org/package/aihc-1.1.0/changelog
 - https://github.com/ai-haskell-compiler/aihc/compare/v1.0.2...v1.1.0
